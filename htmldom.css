@@ -1,0 +1,72 @@
+body {
+    background: linear-gradient(135deg, #0c95be, hsl(222, 96%, 10%));
+    color: #e76b06;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    text-align: center;
+    padding: 2rem 1rem 1rem 1rem;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: #ffd700;
+    text-shadow: 2px 2px 8px #222;
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 60vh;
+}
+
+form {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    width: 320px;
+}
+
+label {
+    display: block;
+    margin-bottom: 1.2rem;
+    font-size: 1rem;
+}
+
+input[type="text"],
+input[type="email"] {
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: 0.3rem;
+    border: none;
+    margin-top: 0.3rem;
+    font-size: 1rem;
+}
+
+button {
+    background: #ffd700;
+    color: #222;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: 0.5rem;
+    font-size: 1.1rem;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #fff700;
+}
+
+.error {
+    color: #ff4c4c;
+    font-size: 0.9rem;
+    margin-left: 0.2rem;
+}

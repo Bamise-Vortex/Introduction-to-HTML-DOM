@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Fan Zone</title>
+    <link rel="stylesheet" href="htmldom.css">
+</head>
+
+<body>
+    <header>
+        <h1>⚽ Football Fan Zone ⚽</h1>
+        <p>Join the coolest football community!</p>
+    </header>
+    <main>
+        <form id="fanForm" autocomplete="off">
+            <h2>Sign Up</h2>
+            <label>
+                Name:
+                <input type="text" id="name" required>
+                <span class="error" id="nameError"></span>
+            </label>
+            <label>
+                Email:
+                <input type="email" id="email" required>
+                <span class="error" id="emailError"></span>
+            </label>
+            <label>
+                Favorite Team:
+                <input type="text" id="team" required>
+                <span class="error" id="teamError"></span>
+            </label>
+            <button type="submit">Join Now</button>
+        </form>
+    </main>
+    <script>
+        // Alert when page loads
+        window.onload = function () {
+            alert("Welcome to Football Fan Zone! ⚽");
+        };
+
+        // Real-time validation
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const teamInput = document.getElementById('team');
+
+        nameInput.addEventListener('input', function () {
+            if (nameInput.value.length < 3) {
+                document.getElementById('nameError').textContent = "Name must be at least 3 characters.";
+            } else {
+                document.getElementById('nameError').textContent = "";
+            }
+        });
+
+        emailInput.addEventListener('input', function () {
+            const emailPattern = /^[^@]+@[^@]+\.[^@]+$/;
+            if (!emailPattern.test(emailInput.value)) {
+                document.getElementById('emailError').textContent = "Enter a valid email address.";
+            } else {
+                document.getElementById('emailError').textContent = "";
+            }
+        });
+
+        teamInput.addEventListener('input', function () {
+            if (teamInput.value.length < 7) {
+                document.getElementById('teamError').textContent = "Team name must be at least 7 characters.";
+            } else {
+                document.getElementById('teamError').textContent = "";
+            }
+        });
+
+        // Form submission
+        document.getElementById('fanForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (
+                nameInput.value.length >= 3 &&
+                /^[^@]+@[^@]+\.[^@]+$/.test(emailInput.value) &&
+                teamInput.value.length >= 2
+            ) {
+                alert("Thanks for joining, " + nameInput.value + "! Go " + teamInput.value + "!");
+                document.getElementById('fanForm').reset();
+            } else {
+                alert("Please fix the errors before submitting.");
+            }
+        });
+    </script>
+</body>
+
+</html>
